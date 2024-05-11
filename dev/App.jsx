@@ -7,7 +7,9 @@
 /* ********       IMPORTS       ******** */
 /* ************************************* */
 import React, { Component } from 'react';
-import { JsonTree } from '../src/JsonTree.jsx';
+import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
+import Body from './components/Body.jsx';
 
 /* ************************************* */
 /* ********      VARIABLES      ******** */
@@ -23,49 +25,13 @@ const defaultProps = {};
 class App extends Component {
     constructor(props) {
         super(props);
-        this.state = {
-            json: {
-                error: new Error('error'),
-                func: () => {
-                    console.log('test');
-                },
-                text: 'text',
-                int: 100,
-                boolean: true,
-                null: null,
-                undefined: undefined,
-                object: {
-                    text: 'text',
-                    int: 100,
-                    boolean: true,
-                },
-                array: [
-                    1,
-                    2,
-                    3,
-                    {
-                        string: 'test',
-                    },
-                ],
-            },
-        };
-        // Bind
-        this.onFullyUpdate = this.onFullyUpdate.bind(this);
-    }
-
-    onFullyUpdate(json) {
-        this.setState({
-            json,
-        });
     }
 
     render() {
         return (<div>
-            <JsonTree
-                data={this.state.json}
-                onFullyUpdate={this.onFullyUpdate}
-                readOnly={false}
-            />
+            <Header />
+            <Body />
+            <Footer />
         </div>);
     }
 }
