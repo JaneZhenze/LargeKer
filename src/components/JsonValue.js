@@ -120,7 +120,8 @@ class JsonValue extends Component {
             getStyle,
             editButtonElement,
             cancelButtonElement,
-            inputElement} = this.props;
+            inputElement,
+            } = this.props;
 
         const style = getStyle(name, value, keyPath, deep, dataType);
         let result = null;
